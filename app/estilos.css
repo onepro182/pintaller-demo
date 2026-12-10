@@ -1,0 +1,616 @@
+/* pingTaller: capa propia encima de rh.css (la hoja de RH CONNECT, copiada tal cual).
+   rh.css aporta los temas, la barra lateral, las tarjetas, las tablas y los campos.
+   Aquí solo se adaptan las clases propias de pingTaller y se fija el mismo lenguaje. */
+
+/* ------------------------------------------------------------------ marca */
+.bl{display:flex;align-items:center;min-width:0}
+.lk{display:block;height:32px;width:auto;max-width:100%}
+.solo-oscuro{display:none}
+/* logo claro sobre fondos claros; el oscuro solo en los temas oscuros */
+html[data-theme=turquoise] .solo-claro,
+html[data-theme=aurore] .solo-claro{display:none}
+html[data-theme=turquoise] .solo-oscuro,
+html[data-theme=aurore] .solo-oscuro{display:block}
+.side .brand small{display:block;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.sc .side .brand small{display:none}
+.sc .side .bl{display:none}
+
+/* --------------------------------------------------------------- menú */
+.side .nv{display:flex;align-items:center;gap:14px;white-space:normal;line-height:1.2;background:none;border:1px solid transparent;color:var(--mut);padding:9px 13px;border-radius:14px;cursor:pointer;font:500 14px system-ui;text-align:left;width:100%;text-decoration:none;transition:background .15s,color .15s}
+.side .nv:hover{color:var(--txt);background:var(--hover)}
+.side .nv i{--ic:#4f8cff;font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:#fff;background:radial-gradient(120% 90% at 30% 10%,color-mix(in srgb,var(--ic) 55%,#fff) 0,var(--ic) 45%,color-mix(in srgb,var(--ic) 62%,#000) 100%);box-shadow:inset 0 1px 0 #ffffff99,inset 0 -3px 5px #00000040,0 3px 6px #00000055,0 1px 1px #00000066;transition:transform .15s;flex:none}
+.side .nv i svg{width:17px;height:17px;filter:drop-shadow(0 1px 1px #00000066)}
+.side .nv:hover i{transform:translateY(-1px) scale(1.06)}
+.side .nv.activo{color:var(--hi);background:linear-gradient(180deg,#14a888,#0e8c72);border-color:var(--softb);box-shadow:0 0 18px var(--bglow);font-weight:600}
+html[data-theme=ivoire] .side .nv.activo{color:#2a1d03;background:var(--btn)}
+html[data-theme=aurore] .side .nv.activo{background:linear-gradient(180deg,#8c5cf0,#6b3fd8)}
+.sc .side .nv{justify-content:center;padding:9px 0}
+.sc .side .nv span{display:none}
+.grupo{display:contents}
+.grupo-items{display:flex;flex-direction:column;gap:3px}
+.grupo-items.plegado{display:none}
+.sc .grupo-items{display:none}
+.sc .side .grp{display:none}
+
+/* ---------------------------------------------------------- barra superior */
+.top .tv{margin:0;font-size:19px;font-weight:650;letter-spacing:-.4px;color:var(--hi)}
+.top .tv span{color:var(--acc)}
+.top .tenue{font-size:12px}
+.content{display:flex;flex-direction:column;min-height:100svh}
+.footer{text-align:center;color:var(--mut);font-size:10px;padding:0 0 22px}
+
+/* ------------------------------------------------------------- contenido */
+main#vistas{gap:14px;display:flex;flex-direction:column}
+html[data-theme] .oculto,html .oculto,.oculto{display:none!important}
+[hidden]{display:none!important}
+.tenue{color:var(--mut);font-size:12.5px}
+.error{color:var(--bad);font-size:12.5px;min-height:1.1em;margin:6px 0 0}
+.der{text-align:right}
+a{color:var(--acc)}
+code{background:var(--soft);color:var(--softt);padding:1px 6px;border-radius:6px;font-size:12px}
+.sep{height:1px;background:var(--line);margin:14px 0}
+.detalle{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;margin:6px 0 14px}
+.detalle b{color:var(--mut);font-weight:500}
+
+/* ------------------------------------------------------------ barras de acción */
+.fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.fila:last-child{margin-bottom:0}
+.fila input,.fila select{flex:0 1 auto;width:auto;min-width:150px;max-width:380px;margin:0}
+.fila input.escaneo,.fila input#escaneo{flex:0 1 300px;width:300px;max-width:300px}
+.fila.fila-caja input.escaneo,.fila.fila-caja input#escaneo{flex:1 1 auto;width:auto;max-width:none}
+.fila input#escaneo{height:44px}
+.btn-icono{width:44px;height:44px;padding:0;justify-content:center;align-items:center;align-self:stretch;border-radius:8px}
+.btn-icono svg{width:17px;height:17px;display:block}
+.fila .btn{flex:none}
+.fila .check{margin:0}
+.toolbar{margin:0 0 14px}
+.toolbar input[type=date]{min-width:0;width:150px}
+.panel > .fila:first-child{margin-bottom:14px}
+.panel > h3{margin:0 0 12px;font-size:14px;letter-spacing:.2px;color:var(--hi)}
+
+/* ------------------------------------------------------------- tablas */
+.panel.sin-pad{padding:0;overflow:hidden}
+.panel.sin-pad table{margin:0}
+.tabla{width:100%;border-collapse:collapse;font-size:13px}
+.tabla th{position:relative;padding:11px 12px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);background:transparent;white-space:nowrap}
+.tabla td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tabla tbody tr:last-child td{border-bottom:0}
+.tabla tbody tr:hover td{background:var(--hover)}
+.tabla td:last-child,.tabla th:last-child{white-space:nowrap;text-align:right}
+.tabla .vacio{text-align:center;color:var(--mut);padding:26px 10px}
+.tabla .num,.tabla td.der{font-variant-numeric:tabular-nums}
+.tabla td .btn,.tabla td .s{padding:5px 10px;font-size:12px}
+.tabla td .btn + .btn,.tabla td .s + .s{margin-left:6px}
+
+/* ------------------------------------------------------------- etiquetas */
+.chip,.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.2px;background:var(--soft);color:var(--softt);border:1px solid var(--softb)}
+.chip.rojo,.pill.error{background:#ffb4b41f;color:var(--bad);border-color:#ffb4b450}
+.chip.ambar,.pill.aviso{background:#f7cd6320;color:var(--warn);border-color:#f7cd6350}
+.chip.verde{background:#7ff5d01f;color:var(--ok);border-color:#7ff5d050}
+
+/* ---------------------------------------------------------------- kpis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 4px}
+.kpi{display:block;padding:14px 16px;border:1px solid var(--pborder);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
+.kpi span{display:block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.kpi strong{font-size:22px;font-variant-numeric:tabular-nums;color:var(--hi);letter-spacing:-.4px}
+.kpi small{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
+
+/* ------------------------------------------------------------ formularios */
+label{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+label input,label select,label textarea{width:100%;margin:5px 0 0;text-transform:none;letter-spacing:normal}
+label.tenue,label.check{text-transform:none;letter-spacing:normal;font-size:12.5px}
+.rejilla-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.check{display:flex;align-items:center;gap:7px;color:var(--txt);font-size:12.5px;margin:0}
+.check input{width:auto;margin:0;flex:none}
+input.corto{max-width:140px}
+input[type=color]{height:38px;padding:3px;cursor:pointer;border-radius:8px}
+.formulario{display:flex;flex-direction:column;gap:0}
+.formulario h3{margin:0 0 10px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+
+/* ---------------------------------------------------------------- botones */
+.btn{border:1px solid var(--softb);background:var(--soft);color:var(--softt);padding:8px 14px;border-radius:8px;font:600 12.5px system-ui;cursor:pointer;white-space:nowrap;transition:filter .15s,transform .15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:translateY(1px)}
+.btn.primario{background:var(--btn);border-color:var(--bborder);color:var(--btxt);box-shadow:0 0 22px var(--bglow),inset 0 1px 0 #fff5;font-weight:700;padding:10px 18px;border-radius:9px}
+.btn.primario:hover{filter:brightness(1.1)}
+.btn.enlace{border:0;background:none;color:var(--mut);padding:4px 6px}
+.btn.ancho,button.a.ancho{width:100%;justify-content:center;margin-top:8px}
+.btn.peligro{color:#ff9d9d;border-color:#ff9d9d55;background:#ff9d9d14}
+.btn.peligro:hover{border-color:#ff9d9d;color:#fff}
+button.a{width:auto}
+.login button.a{width:100%;margin-top:8px}
+.login .panel label{text-transform:none;letter-spacing:normal;font-size:12.5px}
+
+/* --------------------------------------------------------------- pantallas */
+.login .shell{width:min(460px,100%)}
+.login .shell.ancha{width:min(760px,100%)}
+#form-setup{width:min(760px,100%)}
+#acceso .shell{width:min(760px,100%)}
+#acceso #form-login{width:min(460px,100%);margin:0 auto}
+#acceso .brand{justify-content:center;margin-bottom:22px}
+#acceso .brand .lk{height:44px}
+#carga .brand{justify-content:center;margin-bottom:22px}
+#carga .brand .lk{height:48px}
+.login .panel{padding:32px 30px 26px}
+.login h1{font-size:26px}
+
+.psec .check{margin:9px 0}
+.psec .check input{accent-color:var(--btn)}
+.escaner{position:fixed;inset:0;background:#02100c99;display:grid;place-items:center;padding:16px;z-index:60;backdrop-filter:blur(5px)}
+.escaner-caja{width:min(520px,100%);background:var(--panel);border:1px solid var(--pborder);border-radius:18px;padding:18px 20px;box-shadow:0 24px 60px #000a;display:flex;flex-direction:column;gap:12px}
+.escaner-caja h3{margin:0;font-size:15px;letter-spacing:.2px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.escaner-vista{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.escaner-vista video{width:100%;height:100%;object-fit:cover;display:block}
+.escaner-guia{position:absolute;left:8%;right:8%;top:50%;height:22%;transform:translateY(-50%);border:2px solid #ffffffcc;border-radius:8px;box-shadow:0 0 0 9999px #00000055}
+.escaner-caja .fila{justify-content:flex-end}
+.escaner-btn{padding:11px 14px}
+.escaner-btn i{display:inline-flex}
+.escaner-btn svg{width:16px;height:16px}
+/* ---------------------------------------------- selector de cliente (caja) */
+.cp{position:relative;margin:0 0 10px}
+.cp .compacto{display:block;margin:0 0 4px}
+.cp-fila{display:flex;gap:6px;align-items:stretch}
+.cp-buscar{flex:1 1 auto;height:40px;padding:8px 11px;font-size:13px}
+.cp-fila .btn-icono{width:40px;height:40px;align-self:stretch}
+.cp-lista{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:240px;overflow:auto;margin:0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--pborder);border-radius:10px;box-shadow:0 18px 40px #0006}
+.cp-opcion{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--txt)}
+.cp-opcion .cp-tel{color:var(--mut);font-size:12px;white-space:nowrap}
+.cp-opcion.activa{background:var(--btn);color:var(--btxt)}
+.cp-opcion.activa .cp-tel{color:var(--btxt);opacity:.85}
+.cp-vacio{padding:9px 10px;font-size:12.5px;color:var(--mut)}
+.mc-caja{width:min(420px,100%)}
+.mc-caja label{display:block;margin:0 0 10px;font-size:12.5px;color:var(--mut)}
+.mc-caja label input{display:block;width:100%;margin-top:4px}
+.mc-caja .req{color:#ff9d9d;margin-left:2px}
+
+/* ------------------------------------------------------------------- caja */
+.caja-rejilla{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+.escaneo{font-size:15px;padding:12px 14px}
+.rejilla-productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px;margin-top:12px}
+.prod-card{border:1px solid var(--pborder);border-radius:14px;padding:11px 13px;cursor:pointer;background:var(--soft);color:var(--txt);text-align:left;font:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+.prod-card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 12px 26px #0003}
+.prod-card strong{display:block;font-size:13px;color:var(--hi);line-height:1.25}
+.prod-card .precio{color:var(--acc);font-weight:700}
+.prod-card .cod{color:var(--mut);font-size:10.5px;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.prod-card .meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:11px;color:var(--mut)}
+.ticket-panel{position:sticky;top:84px;display:flex;flex-direction:column;gap:10px}
+.lineas{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow-y:auto}
+.linea{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:12.5px}
+.linea .cant{display:flex;align-items:center;gap:3px}
+.linea .cant button{width:26px;height:26px;padding:0;line-height:1;border-radius:50%;background:var(--soft);border:1px solid var(--softb);color:var(--softt);cursor:pointer}
+.linea .importe{font-variant-numeric:tabular-nums;min-width:76px;text-align:right}
+.linea .quitar{border:0;background:none;color:var(--mut);cursor:pointer}
+.totales{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.totales div{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut2)}
+.totales .total{font-size:18px;font-weight:700;color:var(--acc);margin-top:2px}
+.compacto{font-size:12px;text-transform:none;letter-spacing:normal}
+
+/* ------------------------------------------------------------------ modal */
+.modal{position:fixed;inset:0;background:#02100c99;display:grid;place-items:center;padding:16px;z-index:50;backdrop-filter:blur(5px)}
+.modal-caja{width:min(660px,100%);background:var(--panel);border:1px solid var(--pborder);border-radius:18px;padding:20px 22px;box-shadow:0 24px 60px #000a;max-height:95svh;overflow:auto;backdrop-filter:blur(18px)}
+.modal-caja.ancha{width:min(1040px,100%)}
+.modal-caja header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.modal-caja header h3{margin:0;font-size:15px;letter-spacing:.2px}
+.modal-caja .formulario{display:flex;flex-direction:column;gap:0}
+.lineas-tabla td,.lineas-tabla th{padding:5px 6px}
+.lineas-tabla input,.lineas-tabla select{padding:7px 9px;font-size:12.5px;margin:0}
+.lineas-tabla input.corto{width:82px}
+.lineas-tabla .quitar{border:0;background:none;color:var(--mut);cursor:pointer;font-size:15px}
+.totales-lineas{margin-left:auto;font-size:13px}
+.totales-lineas strong{color:var(--acc)}
+
+/* ----------------------------------------------------------------- ticket */
+.ticket{position:fixed;inset:0;background:#02100caa;display:grid;place-items:center;padding:16px;z-index:60;backdrop-filter:blur(5px)}
+/* --- ticket de caisse : une vraie mise en page pour imprimante thermique ---
+   Colonnes alignées (quantité, prix unitaire, importe), chiffres à largeur
+   fixe pour que les virgules tombent les unes sous les autres, bloc
+   Base / IVA / Total, et le tout tient à 58 mm comme à 80 mm. */
+.ticket-caja{background:#fff;color:#111;width:72mm;max-width:100%;max-height:90vh;overflow-y:auto;
+  padding:3mm 4mm;border-radius:6px;box-shadow:0 18px 50px #0006;
+  font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:10.5px;line-height:1.35}
+.ticket-caja .tk-cab{text-align:center}
+.ticket-caja .tk-empresa{font-size:14px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:1mm}
+.ticket-caja .tk-linea{font-size:9.5px;color:#333;line-height:1.3}
+.ticket-caja .tk-sep{border-top:1px dashed #8a8a8a;margin:2mm 0}
+.ticket-caja .tk-datos{display:flex;flex-direction:column;gap:.6mm}
+.ticket-caja .tk-fila-dato{display:flex;justify-content:space-between;gap:3mm;font-size:10px}
+.ticket-caja .tk-fila-dato>span:first-child{color:#444}
+.ticket-caja .tk-lineas{width:100%;border-collapse:collapse;table-layout:fixed}
+.ticket-caja .tk-lineas th{font-size:7.5px;font-weight:600;text-transform:uppercase;letter-spacing:0;
+  color:#555;text-align:right;padding:0 1mm 1mm 0;border-bottom:1px solid #bbb;white-space:nowrap}
+.ticket-caja .tk-lineas th.tk-desc{text-align:left;padding-left:0}
+.ticket-caja .tk-lineas th:last-child{padding-right:0}
+.ticket-caja .tk-legal-campo{white-space:nowrap}
+.ticket-caja .tk-lineas td{padding:.7mm 0;vertical-align:top;font-size:10px}
+.ticket-caja .tk-desc{width:auto;overflow-wrap:anywhere}
+.ticket-caja .tk-cant{width:12%;text-align:right}
+.ticket-caja .tk-pu{width:20%;text-align:right}
+.ticket-caja .tk-imp{width:23%;text-align:right}
+.ticket-caja .tk-num,.ticket-caja .tk-cant,.ticket-caja .tk-pu,.ticket-caja .tk-imp{
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.ticket-caja .tk-totales{display:flex;flex-direction:column;gap:.6mm}
+.ticket-caja .tk-fila-tot{display:flex;justify-content:space-between;gap:3mm;font-size:10px}
+.ticket-caja .tk-fila-tot.tk-total{margin-top:1.5mm;padding-top:1.5mm;border-top:1px solid #666;
+  font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.ticket-caja .tk-qr{display:flex;justify-content:center;margin:2mm 0 1mm}
+.ticket-caja .tk-qr svg{width:30mm;height:30mm;display:block}
+.ticket-caja .tk-pie{text-align:center;margin-top:1mm}
+.ticket-caja .tk-gracias{font-size:10px;font-weight:600}
+.ticket-caja .tk-legal{font-size:8.5px;color:#444;margin-top:1mm;line-height:1.3}
+.ticket-caja .ticket-acciones{margin-top:4mm}
+.ticket-acciones{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.ticket-acciones .btn{color:#111;background:#eef2f7;border-color:#cbd5e1}
+/* ---------------------------------------------------- détail des ventes */
+.ven-periodo{display:flex;gap:6px;flex-wrap:wrap}
+.ven-filtros input#ven-buscar{flex:0 1 260px;min-width:230px;max-width:260px}
+.ven-periodo .btn{padding:8px 12px}
+.ven-periodo .btn.on{background:linear-gradient(180deg,#14a888,#0e8c72);color:#fff;border-color:transparent}
+.ven-pie{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-top:12px}
+.ven-totales{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-end;margin-left:auto;padding-right:2px}
+.ven-totales .k{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.ven-totales .k span{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+.ven-totales .k b{font-variant-numeric:tabular-nums;font-size:15px;font-weight:600}
+.ven-totales .k.gran b{font-size:20px}
+#ventas-impresion{display:none}
+
+@media print{
+  /* Ticket thermique : seul #ticket est imprimé, à 80 mm par défaut. À 58 mm
+     l'imprimante réduit la page et la mise en page suit, les colonnes étant en
+     millimètres fixes et le texte en points. */
+  body:not(.modo-impresion-ventas) > *:not(#ticket){display:none!important}
+  body:not(.modo-impresion-ventas) #ticket{position:static;background:none;display:block;padding:0}
+  body:not(.modo-impresion-ventas) .ticket-caja{box-shadow:none;width:auto;max-width:none;max-height:none;padding:0;font-size:9.5pt}
+  body:not(.modo-impresion-ventas) .ticket-acciones{display:none}
+  /* Détail des ventes : page A4 entière. */
+  body.modo-impresion-ventas,body.modo-impresion-ventas > *:not(#ventas-impresion){display:none!important}
+  body.modo-impresion-ventas{display:block!important;background:#fff!important}
+  html:has(body.modo-impresion-ventas){background:#fff!important}
+  body.modo-impresion-ventas #ventas-impresion{display:block!important;page:a4;color:#000;background:#fff}
+  #ventas-impresion .imp-cab{font-size:9pt;line-height:1.35;margin-bottom:8mm}
+  #ventas-impresion .imp-emp{font-size:12pt;font-weight:700}
+  #ventas-impresion h1{font-size:14pt;margin:0 0 2mm}
+  #ventas-impresion .imp-filtros{font-size:8.5pt;color:#333;margin-bottom:4mm}
+  #ventas-impresion .imp-tabla{width:100%;border-collapse:collapse;font-size:8.5pt}
+  #ventas-impresion .imp-tabla th{text-align:left;border-bottom:1px solid #000;padding:1.5mm 1mm;font-size:7.5pt;text-transform:uppercase;letter-spacing:.5px}
+  #ventas-impresion .imp-tabla td{border-bottom:1px solid #ddd;padding:1.4mm 1mm}
+  #ventas-impresion .imp-tabla th+th,#ventas-impresion .imp-tabla td+td{padding-left:2mm}
+  #ventas-impresion .imp-tabla .d{text-align:right;font-variant-numeric:tabular-nums}
+  #ventas-impresion .imp-tot{display:flex;justify-content:space-between;margin-top:4mm;font-size:9pt;border-top:1px solid #000;padding-top:2mm}
+  #ventas-impresion .imp-pie{margin-top:6mm;font-size:7.5pt;color:#555}
+  /* Papier réel de l'imprimante : la mise en page suit le 58 mm comme le 80 mm. */
+  @page{size:auto;margin:3mm}
+  @page a4{size:A4 portrait;margin:12mm}
+}
+
+/* ----------------------------------------------------------------- acerca */
+.acerca{margin-top:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.acerca .lk{height:40px}
+.acerca p{margin:0;max-width:640px}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width:1000px){
+  .caja-rejilla{grid-template-columns:1fr}
+  .ticket-panel{position:static}
+  .rejilla-2{grid-template-columns:1fr}
+  .content{margin-left:0}
+  .side{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .sbmid{flex-direction:row;flex-wrap:wrap;overflow:visible}
+  .grp{display:none}
+  .edge,.tg{display:none}
+}
+
+/* --- ajustes finos para que la copia de rh.css se comporte como en RH --- */
+.top{padding:13px 22px;gap:10px;border-bottom:1px solid var(--pborder);background:var(--top)}
+.top .tv{font-size:18px}
+.top .badge{font-size:11px}
+.sbbot{gap:4px}
+.sbbot button{display:flex;align-items:center;gap:9px;width:100%;justify-content:flex-start;background:none;border:1px solid transparent;color:var(--mut);font:500 12.5px system-ui;padding:7px 9px;border-radius:10px;cursor:pointer;text-align:left}
+.sbbot button:hover{color:var(--hi);background:var(--hover)}
+.sbbot button i{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--soft);color:var(--softt);flex:none}
+.sbbot button#btn-idioma{width:auto;margin-left:auto;padding:5px 9px;font-weight:700;letter-spacing:.5px;border-color:var(--line)}
+.sbbot #btn-salir{color:#ff9d9d}
+.sbbot .sbcard{margin:0 0 4px}
+.prod-card{background:var(--card,#fff);border-radius:var(--rad,2px);box-shadow:none}
+.prod-card:hover{border-color:var(--acc);box-shadow:0 6px 16px #0000001a;transform:none}
+.prod-card strong{color:var(--txt)}
+.panel{background:var(--card,#fff)}
+.sbbot{display:flex!important;flex-direction:column!important;gap:4px!important}
+.sbbot button{display:flex!important;width:100%!important;justify-content:flex-start!important;gap:9px!important;background:none!important;border:1px solid transparent!important;color:var(--mut)!important;font:500 12.5px system-ui!important;padding:7px 9px!important;border-radius:10px!important;box-shadow:none!important;text-align:left!important}
+.sbbot button:hover{color:var(--hi)!important;background:var(--hover)!important}
+.sbbot button#btn-idioma{width:auto!important;margin-left:auto!important;letter-spacing:.5px!important;font-weight:700!important;border-color:var(--line)!important}
+.sbbot #btn-salir{color:#ff9d9d!important}
+.content>.top{padding:13px 22px!important;border-bottom:1px solid var(--pborder)!important}
+/* --- A propos: tarjeta como en RH --- */
+.acerca{padding:18px 20px;background:var(--card,#fff);border:1px solid var(--pborder);border-radius:var(--rad,2px);margin-top:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.acerca img{height:36px;width:auto;display:block}
+.acerca p{max-width:680px}
+/* --- formularios por secciones, como la pantalla Parametres de RH --- */
+.formulario h3{border-bottom:1px solid var(--pborder);padding-bottom:8px;margin:18px 0 12px;color:var(--mut);font-size:11px;letter-spacing:1.2px}
+.formulario h3:first-child{margin-top:0}
+.panel + .panel{margin-top:14px}
+.panel > h2,.panel > h3{border-bottom:1px solid var(--pborder);padding-bottom:8px;margin:0 0 14px}
+
+/* ---------------- menú claro de RH CONNECT (html[data-menu=new]) ---------------- */
+html[data-menu=new] .side{background:rgba(250,252,255,.93);border:1px solid rgba(51,65,92,.10);box-shadow:0 18px 50px rgba(51,65,92,.16)}
+html[data-menu=new] .side .brand{color:#14202b}
+html[data-menu=new] .side .grp{color:#6b7a8d;letter-spacing:2.4px}
+html[data-menu=new] .side .nv{color:#3d4a5c;font:500 14px 'Segoe UI',Tahoma,Arial,sans-serif;padding:8px 12px;border-radius:13px;gap:12px}
+html[data-menu=new] .side .nv:hover{background:rgba(255,255,255,.65);color:#14202b}
+html[data-menu=new] .side .nv.activo{background:var(--btn);color:#fff;border-color:var(--bborder);box-shadow:none}
+html[data-menu=new] .side .nv i{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 9px rgba(51,65,92,.10);color:var(--ic)}
+html[data-menu=new] .side .nv i svg{width:15px;height:15px;filter:none}
+html[data-menu=new] .side .nv.activo i{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.5);color:#fff;box-shadow:none}
+html[data-menu=new] .side .nv.activo i svg{filter:none}
+html[data-menu=new] .sbbot{border-top:1px solid rgba(51,65,92,.12);padding-top:8px}
+html[data-menu=new] .sbbot button{color:#3d4a5c!important}
+html[data-menu=new] .sbbot button:hover{background:rgba(255,255,255,.7)!important;color:#14202b!important}
+html[data-menu=new] .sbbot button i{background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);color:#3d4a5c}
+html[data-menu=new] .sbbot #btn-salir{color:#b03030!important}
+html[data-menu=new] .sbcard{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95)}
+html[data-menu=new] .sbcard b{color:#14202b}
+html[data-menu=new] .sbcard small{color:#64748b}
+html[data-menu=new] .sbcard .av{background:#e4ecf6;color:#2a6ab3;border:1px solid #c9d7ea;border-radius:2px}
+
+/* ---------------- Paramètres: lista de secciones + tarjeta, como RH ---------------- */
+.pwrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.pnav{background:var(--card,#fff);border:1px solid var(--pborder);border-radius:var(--rad,2px);padding:10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:78px}
+.psel{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--txt);font:500 13.5px 'Segoe UI',Tahoma,Arial,sans-serif;padding:9px 11px;border-radius:var(--rad,2px);cursor:pointer}
+.psel:hover{background:var(--soft);color:var(--softt)}
+.psel.activo{background:var(--btn);color:#fff;border-color:var(--bborder);font-weight:600}
+.ppane{min-width:0}
+.psec{padding:18px 20px}
+.psec h3{margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--pborder);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.lista-datos{width:100%;border-collapse:collapse}
+.lista-datos th{width:220px;text-align:left;font-weight:600;color:var(--hi);background:transparent;font-size:12.5px;padding:9px 10px;border-bottom:1px solid var(--line)}
+.lista-datos td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}
+@media (max-width:1000px){.pwrap{grid-template-columns:1fr}.pnav{position:static;flex-direction:row;flex-wrap:wrap}}
+/* marca: solo el logotipo, sin duplicar el nombre */
+.side .brand>div{display:none}
+.side .brand .bl .lk{height:30px;max-width:170px;object-fit:contain}
+
+/* ===================================================================
+   Barre latérale : copie de RH CONNECT (menu « classique », thème
+   « classique »). Reprise telle quelle de sa feuille de style, aux
+   mêmes mesures : --sw 236px, fond #1f3a5f, tuiles d'icône 30px,
+   item actif #2a6ab3, rayons 2px, accordéons .sg/.sgh/.sgi/.sgn.
+   =================================================================== */
+:root{--sw:236px}
+body.sc{--sw:68px}
+.side{position:fixed!important;left:0;top:0;bottom:0;width:var(--sw)!important;z-index:20;display:flex!important;flex-direction:column;gap:3px;padding:14px 10px!important;background:#1f3a5f!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff;overflow:hidden auto;scrollbar-width:none;transition:width .22s;backdrop-filter:none!important}
+.side .brand{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;letter-spacing:3px;font-size:17px!important;font-weight:700;color:#fff!important;margin:2px 4px 16px!important;white-space:nowrap;min-width:0}
+.side .brand .bl{display:flex;flex:none}
+.side .brand .lk{height:30px!important;max-width:150px;object-fit:contain}
+.side .brand>div{display:block!important;font-size:17px;font-weight:700;letter-spacing:3px;text-transform:none;color:#fff}
+.side .brand .tg{flex:none;margin-left:auto;width:34px;height:34px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;background:none!important;border:1px solid #ffffff55!important;border-radius:10px!important;color:#fff!important;cursor:pointer;box-shadow:none!important}
+.side .brand .tg svg{width:18px;height:18px}
+.side button,.side a.nv{display:flex!important;align-items:center;gap:14px;white-space:normal;line-height:1.2;background:none!important;border:1px solid transparent!important;color:#d6dfeb!important;padding:9px 13px!important;border-radius:2px!important;cursor:pointer;font:500 14px system-ui!important;text-align:left;width:100%!important;box-shadow:none!important;text-decoration:none}
+.side button:hover,.side a.nv:hover{background:#ffffff1a!important;color:#fff!important}
+.side button i,.side a.nv i{--ic:#4f8cff;font-style:normal;width:30px!important;height:30px!important;display:grid!important;place-items:center;border-radius:9px!important;flex:none;font-size:16px;background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 5px rgba(0,0,0,.12),0 2px 5px rgba(0,0,0,.16)!important;color:color-mix(in srgb,var(--ic) 55%,#fff)!important}
+.side button i svg,.side a.nv i svg{width:18px!important;height:18px!important;filter:none!important}
+.side button.on,.side a.nv.activo{background:#2a6ab3!important;color:#fff!important;border-color:#1c4f8c!important;box-shadow:none!important;font-weight:600}
+.side button.on i,.side a.nv.activo i{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important}
+.side .grp{font-size:10px!important;letter-spacing:2px!important;text-transform:uppercase;color:#9fb0c6!important;margin:12px 6px 2px!important;white-space:nowrap;flex:none;height:14px;line-height:14px;overflow:hidden;display:block!important}
+.side .grp:first-of-type{margin-top:0!important}
+.side .sg{display:block!important}
+.side .sgh{font-size:13.5px!important;font-weight:600}
+.side .sgh::after{content:'\203A';margin-left:auto;transition:.2s;opacity:.7}
+.side .sg.open .sgh::after{transform:rotate(90deg)}
+.side .sg .sgh.on{background:#ffffff1f!important;border-color:transparent!important;color:#fff!important}
+.side .sgi{margin:0 0 0 18px;padding-left:8px;border-left:1px solid #ffffff33;display:grid!important;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s ease,opacity .25s ease,margin .32s ease}
+.side .sg.open .sgi{grid-template-rows:1fr;opacity:1;margin-top:3px;margin-bottom:6px}
+.side .sgn{min-height:0;overflow:hidden;display:flex!important;flex-direction:column;gap:2px}
+.side .sgi button,.side .sgi a.nv{padding:7px 11px!important;font-size:13px!important}
+.side .sbmid{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;gap:3px;overflow-y:auto!important;overflow-x:hidden!important;background:none!important;border:0!important;padding:0 2px 0 0!important;scrollbar-width:thin}
+.side .sbbot{flex:none;display:flex!important;flex-direction:column!important;gap:3px;border-top:1px solid #ffffff26!important;padding:6px 0 0!important;background:none!important}
+.side .sbbot button,.side .sbbot a.nv{width:100%!important;justify-content:flex-start!important;padding:9px 13px!important;font:500 14px system-ui!important;border-radius:2px!important;color:#d6dfeb!important;background:none!important;border:1px solid transparent!important}
+.side .sbbot button:hover,.side .sbbot a.nv:hover{background:#ffffff1a!important;color:#fff!important}
+.side .sbbot button i,.side .sbbot a.nv i{width:30px!important;height:30px!important;border-radius:9px!important}
+.sc .side .brand{flex-direction:column;align-items:center;gap:10px;margin-bottom:10px!important}
+.sc .side .brand>div{display:none!important}
+.sc .side .brand .tg{margin-left:0}
+.sc .side button,.sc .side a.nv{justify-content:center;padding:11px 0!important}
+.sc .side button span,.sc .side a.nv span{display:none}
+.sc .side .grp{display:none!important}
+.sc .side .sg .sgi{display:none!important}
+.sc .side .sg.open .sgi{display:grid!important;margin-left:0;padding-left:0;border:0}
+.sc .side .brand .bl{display:flex!important;justify-content:center}
+.edge{position:fixed!important;top:22px;left:calc(var(--sw) - 15px)!important;z-index:30;width:30px!important;height:30px!important;border-radius:50%!important;border:1px solid #ffffffaa!important;color:#fff!important;background:radial-gradient(120% 90% at 30% 10%,#7fb0ff 0,#3f7ae8 50%,#2557b8 100%)!important;box-shadow:inset 0 1px 0 #ffffffaa,0 3px 8px #00000055!important;cursor:pointer;display:grid!important;place-items:center;padding:0!important;transition:left .22s,transform .15s}
+.edge svg{width:16px!important;height:16px!important;transition:transform .22s}
+.sc .edge svg{transform:rotate(180deg)}
+/* Apparence : tarjetas de tema, igual que RH CONNECT */
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:10px}
+.tcard{cursor:pointer;border:2px solid var(--softb);border-radius:2px;padding:12px;background:var(--soft);text-align:left;color:var(--txt);font:600 14px system-ui;transition:.2s}
+.tcard:hover{transform:translateY(-2px)}
+.tcard.on{border-color:var(--acc)}
+.tcard .sw{display:block;height:64px;border-radius:2px;margin-bottom:10px;border:1px solid #0001}
+.side,.side button,.side a.nv,.side .grp,.side .brand{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important}
+.side .brand .bl .lk:not(#lockup-propio){display:none!important}
+.side .brand .bl #lockup-propio{height:30px;max-width:150px;object-fit:contain}
+.side .brand .bl:has(#lockup-propio:not(.oculto)) .ico{display:none!important}
+.side .brand .bl .ico{height:30px;width:30px;object-fit:contain;display:block}
+.sc .side .brand .bl .ico{height:34px;width:34px}
+
+.sc .side .sgh::after{display:none}
+.sc .side .sg .sgi{display:none!important}
+.sc .side .sg.open .sgi{display:none!important}
+
+/* --- carte des modules : états et pages « en préparation » --- */
+.side .nv .st-dot{width:7px;height:7px;border-radius:50%;flex:none;margin-left:auto;box-shadow:0 0 0 2px #0000}
+.st-dot.st-ok{background:#2dd4a7}
+.st-dot.st-part{background:#f0a742}
+.st-dot.st-prep{background:transparent;border:1px solid #8fa3bb}
+.side .nv.prep span:not(.st-dot){color:#b7c4d4}
+.side .nv.activo .st-dot{box-shadow:0 0 0 2px #ffffff55}
+.ph{max-width:880px}
+.ph-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ph-top h2{margin:0;font-size:26px;letter-spacing:-.2px}
+.st{font:600 11px system-ui;text-transform:uppercase;letter-spacing:.6px;padding:4px 9px;border-radius:2px;border:1px solid}
+.st-ok{color:#8ff0d4;border-color:#2dd4a7aa;background:#2dd4a71a}
+.st-part{color:#ffd08a;border-color:#f0a742aa;background:#f0a7421a}
+.st-prep{color:#c3d2e2;border-color:#8fa3bb88;background:#8fa3bb14}
+.ph-desc{margin:12px 0 18px;color:var(--mut);font-size:15px;line-height:1.55;max-width:70ch}
+.ph .panel{padding:16px 18px}
+.ph-fn{margin:8px 0 0;padding-left:18px;color:var(--txt);line-height:1.85;font-size:14px}
+.ph-fn li::marker{color:var(--acc)}
+.ph-note{margin:14px 0 0;color:var(--mut);font-size:12.5px;font-style:italic}
+
+/* --- barre latérale : la carte des modules doit défiler sans écraser le pied --- */
+.side{display:flex!important;flex-direction:column!important;min-height:0}
+.sbmid{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.sbmid::-webkit-scrollbar{width:8px}
+.sbmid::-webkit-scrollbar-thumb{background:#ffffff2e;border-radius:4px}
+.sbbot{flex:none}
+
+/* --- légende des états, en pied de barre latérale --- */
+.sbbot .leg{display:flex;flex-direction:column;gap:3px;padding:7px 4px 9px;margin:0 0 5px;border-bottom:1px solid #ffffff1f}
+.sbbot .leg span{display:flex;align-items:center;gap:7px}
+.sbbot .leg .st-dot{width:7px;height:7px;border-radius:50%;flex:none;margin:0}
+.sbbot .leg em{font:500 10px system-ui;font-style:normal;letter-spacing:.4px;text-transform:uppercase;color:#9fb0c6}
+
+/* --- diagnostic de démarrage, dans À propos --- */
+pre.diag{margin:8px 0 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:2px;font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--txt);white-space:pre-wrap;word-break:break-word;user-select:all}
+
+/* --- bouton Actualiser dans la barre du haut --- */
+.top .btn.ref{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;font:600 12.5px system-ui;border-radius:2px;background:var(--btn);color:#fff;border:1px solid var(--bborder,#0003);cursor:pointer;transition:filter .15s}
+.top .btn.ref svg{width:15px;height:15px}
+.top .btn.ref:hover{filter:brightness(1.08)}
+.top .btn.ref.ok{background:#14a888}
+.top .btn.ref[disabled]{opacity:.6;cursor:default}
+/* --- exécutable en pied de page, discret mais lisible --- */
+.footer .pie-exe{font-size:10.5px;opacity:.75;word-break:break-all}
+
+/* --- ligne de recherche de la caisse : tout sur une seule ligne --- */
+.fila-caja{display:flex!important;align-items:center;gap:8px;flex-wrap:nowrap!important}
+.fila-caja #escaneo{flex:1 1 auto;min-width:0;width:auto!important;max-width:none!important}
+.fila-caja .btn-icono{flex:0 0 auto;height:44px;width:44px;padding:0}
+.fila-caja #btn-escaner{flex:0 0 auto;height:44px}
+.fila-caja #caja-categoria{flex:0 0 auto;width:auto;min-width:190px;max-width:260px;height:44px}
+.fila-caja #caja-aviso{flex:0 1 auto;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fila-caja .btn-icono.ok{background:#14a888;color:#fff}
+
+/* --- aucune correspondance : ce qui a été cherché + codes les plus proches --- */
+.sinres{padding:10px 2px}
+.sinres p{margin:0 0 8px}
+.sug{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sug-chip{font:500 12px system-ui;padding:5px 10px;border-radius:2px;border:1px solid var(--line);background:var(--soft);color:var(--txt);cursor:pointer;font-variant-numeric:tabular-nums}
+.sug-chip:hover{border-color:var(--acc);color:var(--acc)}
+
+/* --- preuve visible du rafraîchissement : toupie puis ligne horodatée --- */
+@keyframes ptgira{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.btn-icono.girando svg,.btn.ref.girando svg{animation:ptgira .8s linear infinite}
+.ult-act{font:500 11.5px system-ui;color:var(--mut);margin:6px 2px 0;min-height:16px;letter-spacing:.2px}
+.ult-act.hecho{color:var(--acc)}
+.ult-act.fallo{color:#c0392b;font-weight:600}
+
+/* --- barre de recherche : un seul contrôle continu, sans jeu ni double bord ---
+   Les quatre éléments partagent la même hauteur explicite (44px), zéro écart, et
+   seuls les bords extérieurs arrondis : les séparations internes sont des
+   border-left de 1px, donc rien ne double et rien ne flotte. */
+.fila-caja{display:flex!important;align-items:stretch;gap:8px;flex-wrap:nowrap!important;margin:0}
+/* Chaque contrôle est sa propre boîte : bordure complète, quatre coins
+   arrondis, un écart régulier de 8px entre elles, et l'anneau de focus sur la
+   boîte qu'on utilise. Elles sont habillées pareil (même fond, mêmes couleurs
+   de texte et d'icône) pour que la ligne reste une barre d'outils cohérente. */
+.barra-busqueda{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;height:44px;
+  border:0;border-radius:0;background:none;overflow:visible}
+.barra-busqueda:focus-within{outline:none}
+.barra-busqueda>*{height:44px!important;margin:0!important;align-self:center;
+  border:1px solid var(--pborder)!important;border-radius:8px!important;
+  background:var(--soft)!important;box-shadow:none!important;color:var(--txt)}
+.barra-busqueda>*:focus,.barra-busqueda>*:focus-visible{outline:2px solid var(--acc)!important;outline-offset:1px;border-color:var(--acc)!important}
+.barra-busqueda>#escaneo{flex:1 1 auto;min-width:0;width:auto!important;padding:0 12px;font-size:14px}
+.barra-busqueda>#escaneo::placeholder{color:var(--mut)}
+.barra-busqueda>#btn-buscar-caja,.barra-busqueda>#btn-refrescar-caja,.barra-busqueda>#btn-escaner{
+  flex:0 0 auto;width:44px;min-width:44px;padding:0!important;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.barra-busqueda>#btn-escaner{width:auto;padding:0 10px!important}
+.barra-busqueda>#btn-buscar-caja:hover,.barra-busqueda>#btn-refrescar-caja:hover,
+.barra-busqueda>#btn-escaner:hover{background:#1f5fa81a!important}
+.barra-busqueda>#caja-categoria{flex:0 0 auto;min-width:190px;max-width:260px;cursor:pointer;
+  -webkit-appearance:none;appearance:none;padding:0 34px 0 12px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
+.barra-busqueda>#btn-buscar-caja svg,.barra-busqueda>#btn-refrescar-caja svg{width:17px;height:17px;display:block}
+
+/* La ligne client du Ticket suit la même règle : le champ et le bouton « + »
+   sont deux boîtes séparées, même habillage, même écart. */
+.cp-fila{display:flex;gap:8px;align-items:stretch;height:40px}
+.cp-fila>*{height:40px!important;margin:0!important;
+  border:1px solid var(--pborder)!important;border-radius:8px!important;
+  background:var(--soft)!important;box-shadow:none!important;align-self:center}
+.cp-fila>*:focus,.cp-fila>*:focus-visible{outline:2px solid var(--acc)!important;outline-offset:1px;border-color:var(--acc)!important}
+.cp-fila .cp-buscar{flex:1 1 auto;min-width:0;padding:0 11px}
+.cp-fila .btn-icono{width:40px;flex:0 0 auto}
+.cp-fila .btn-icono:hover{background:#1f5fa81a!important}
+.aviso-caja{font-size:11.5px;min-height:0}
+.aviso-caja:empty{display:none}
+
+/* --- grille de la caisse : colonnes qui tiennent à gauche du Ticket ---
+   Le panneau des produits ne peut plus déborder sous le Ticket : la colonne
+   vaut minmax(0,1fr), les pistes sont bornées par min(190px,100%). */
+.caja-rejilla{grid-template-columns:minmax(0,1fr) clamp(320px,28%,420px)}
+.caja-rejilla>*{min-width:0}
+.panel{min-width:0}
+#caja-productos{min-width:0;max-width:100%}
+.rejilla-productos{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+
+/* --- espacement : les valeurs de RH CONNECT ---
+   RH CONNECT ne colle rien : ses tuiles sont séparées de 14px (grille de
+   tuiles), ses conteneurs de cartes portent 16px en haut et 18px sur les
+   côtés, et ses deux colonnes de travail sont à 18px l'une de l'autre. On
+   reprend ces trois valeurs telles quelles. */
+.caja-rejilla{gap:18px}
+.caja-rejilla>.panel{padding:16px 18px 18px}
+.rejilla-productos{gap:14px;margin-top:14px}
+
+/* --- carte produit ---
+   Une colonne flex de hauteur égale : le titre est limité à deux lignes, la
+   référence et le code-barre s'abrègent par des points de suspension au lieu
+   de couper un mot, le prix reste toujours entier, et la dernière rangée
+   (catégorie · stock) est collée en bas pour tomber à la même hauteur d'une
+   carte à l'autre. */
+.prod-card{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden}
+.prod-card strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:2.5em;overflow-wrap:anywhere;word-break:break-word}
+.prod-card .meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  flex-wrap:nowrap;overflow:hidden;margin-top:6px;padding-top:0}
+.prod-card .meta>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prod-card .meta .precio{flex:0 0 auto;margin-left:auto}
+.prod-card .cod{flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:2px}
+.prod-card .meta:last-of-type{margin-top:auto;padding-top:6px}
+
+/* --- Démo en ligne : adaptation téléphone (ajout démo, l'app de bureau reste inchangée) --- */
+@media (max-width: 1000px){
+  body, body.sc{--sw:64px}
+  .side{width:64px!important;padding:12px 6px!important;overflow:hidden auto!important}
+  .side .brand{margin:0 0 12px!important;justify-content:center;font-size:0!important}
+  .side .brand .bl,.side .brand small,.side .brand>div{display:none!important}
+  .side .grp{display:none!important}
+  .side .nv{justify-content:center;padding:9px 0}
+  .side .nv span{display:none!important}
+  .side .sbbot{display:none!important}
+  .edge,.tg{display:none!important}
+  .content{margin-left:64px!important;min-width:0;padding-bottom:60px}
+  .content>.top{padding:10px 12px!important;flex-wrap:wrap;gap:8px}
+  .content>.top h1{font-size:17px!important;line-height:1.2}
+  main{margin:8px 10px 12px!important;padding:0!important;min-width:0;overflow-x:visible!important}
+  .vista,.panel,.tarjeta{min-width:0}
+  .rejilla-2,.caja-rejilla{grid-template-columns:1fr!important}
+  .barra-busqueda,.fila-caja{flex-wrap:wrap!important;min-width:0}
+  .barra-busqueda>*{min-width:0!important;max-width:100%!important;flex:1 1 150px!important}
+  .fila-caja>*{min-width:0!important;max-width:100%!important}
+  input,select,textarea{max-width:100%!important;min-width:0!important}
+  .tabla{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .panel.sin-pad{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  .tabla{font-size:12.5px}
+  .tabla th,.tabla td{padding:6px 8px!important}
+  .modal-caja{padding:14px!important}
+  body{padding-bottom:60px}
+  #pt-demo-rep{left:50%!important;transform:translateX(-50%);bottom:8px!important;font-size:11px!important;padding:5px 9px!important;white-space:nowrap!important}
+}
+@media (max-width: 400px){
+  .content>.top h1{font-size:15px!important}
+  main{margin:6px 8px 10px!important}
+  .panel{padding:12px!important}
+}
